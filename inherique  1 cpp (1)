@@ -1,0 +1,51 @@
+#include<iostream>
+using namespace std;
+class shape {
+    protected :
+    float a,b;
+public :
+
+shape (float x=0,float y=0)
+{
+    a=x;
+    b=y;
+
+
+}
+
+
+};
+class triangle : public shape {
+    public: triangle (float base ,float height ):
+    shape (base,height)
+    {
+
+    }
+    float area() {
+        return 0.5*a*b;
+
+    }
+
+};
+class square : public shape { 
+    public:
+    square (float side ): shape (side,side) {}
+
+    float area (){
+        return a*a;
+    }
+
+    };
+
+int main ()
+{
+    triangle t(5,4);
+    square s(6);
+    cout<<"triangle area ="<<t.area()<<endl;
+    
+    cout<<"square area="<<s.area()<<endl;
+
+
+    return 0;
+
+}
